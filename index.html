@@ -33,3 +33,5 @@ if(a.crack&&Math.sin(crackT*1.65)>.91)risk=Math.min(100,risk+dt*14);
 if(alert>=100){finish(false);return}if(delivered>=a.goal){finish(true);return}if(elapsed>=a.time){finish(false);return}hud()}
 function round(x,y,w,h,r,color,stroke){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
 function vine(x,y,phase){g.strokeStyle='#4e995b';g.lineWidth=5;g.beginPath();g.moveTo(x,y);for(let i=1;i<=8;i++)g.lineTo(x+i*112.5,y+Math.sin(i*.9+phase)*12);g.stroke();for(let i=1;i<8;i++){let xx=x+i*112.5,yy=y+Math.sin(i*.9+phase)*12;g.fillStyle='#79c65c';g.beginPath();g.ellipse(xx,yy-8,10,5,i*.3,0,7);g.fill()}}
+function draw(){let a=L[n];g.clearRect(0,0,900,560);let bg=g.createLinearGradient(0,0,900,560);bg.addColorStop(0,'#1c482d');bg.addColorStop(1,'#081a15');g.fillStyle=bg;g.fillRect(0,0,900,560);
+for(let i=0;i<22;i++){g.fillStyle=i%2?'#245238':'#1b462f';g.beginPath();g.ellipse((i*71)%900,40+(i*43)%430,34,13,i*.4,0,7);g.fill()}vine(0,135,elapsed);vine(0,430,elapsed+2);

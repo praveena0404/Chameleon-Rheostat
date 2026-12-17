@@ -17,3 +17,6 @@ const L=[
 {name:'Brittle Bloom',desc:'Cracking vine patches interrupt the belts. Time adjustments between crack cycles.',speed:1.35,lanes:2,crack:true,sentry:true,eyes:false,time:68,goal:30},
 {name:'Sentry Crossing',desc:'Sound-sensitive sentries patrol the central walkway. Large or rapid adjustments raise alert.',speed:1.55,lanes:2,crack:true,sentry:true,eyes:true,time:72,goal:34},
 {name:'Predator Heart',desc:'The camouflage eyes are active. Keep both lanes flowing, avoid collisions and make quiet corrections.',speed:1.8,lanes:2,crack:true,sentry:true,eyes:true,time:80,goal:42}
+];
+let n=0,unlocked=0,score=0,run=false,pause=false,win=false,lose=false,t=0,elapsed=0,delivered=0,alert=0,risk=0,out=.46,noise=0,crackT=0,eyesT=0,drag=false,keys={},pods=[];
+function reset(){elapsed=delivered=alert=risk=noise=crackT=eyesT=0;out=.46;run=pause=win=lose=false;pods=[{x:170,y:245,v:0},{x:680,y:355,v:0}];if(L[n].lanes===1)pods.pop();$('desc').textContent=L[n].desc;$('msg').textContent='Adjust the pigment rheostat and start the simulation.';$('start').textContent='Start simulation';$('pause').textContent='Pause';$('start').onclick=start;hud();draw()}

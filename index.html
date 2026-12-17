@@ -50,3 +50,6 @@ c.addEventListener('pointerdown',e=>{pointer(e);c.setPointerCapture(e.pointerId)
 window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();keys[k]=true;if(k==='r')reset();if(k==='p'&&run){pause=!pause;$('pause').textContent=pause?'Resume':'Pause';$('msg').textContent=pause?'Simulation paused.':'Back in motion.'}if(k===' '&&!e.repeat)noise=Math.min(1,noise+.08)});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 setInterval(()=>{if(run&&!pause){if(keys.a||keys.arrowleft)adjust(out-.006);if(keys.d||keys.arrowright)adjust(out+.006);if(keys.w||keys.arrowup)adjust(out-.003);if(keys.s||keys.arrowdown)adjust(out+.003)}},16);
+$('start').onclick=start;$('pause').onclick=()=>{if(run){pause=!pause;$('pause').textContent=pause?'Resume':'Pause'}};$('restartTop').onclick=reset;reset();requestAnimationFrame(frame);
+})();
+</script></body></html>
